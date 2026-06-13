@@ -19,3 +19,7 @@ return Application::configure(basePath: dirname(__DIR__))
             fn (Request $request) => $request->is('api/*'),
         );
     })->create();
+
+    $middleware->alias([
+    'worker' => \App\Http\Middleware::class, // atau arahkan ke class CheckWorker kamu
+]);
