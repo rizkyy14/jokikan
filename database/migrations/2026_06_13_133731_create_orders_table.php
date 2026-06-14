@@ -13,11 +13,11 @@ return new class extends Migration
     {
         Schema::create('orders', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained('users')->onDelete('cascade'); // Customer
+            $table->foreignId('user_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('category_id')->constrained('categories');
             $table->string('title');
             $table->text('description');
-            $table->string('file_attachment')->nullable(); // Untuk file instruksi tugas
+            $table->string('file_attachment')->nullable();
             $table->dateTime('deadline');
             $table->decimal('price', 12, 2)->default(0);
             $table->enum('status', ['pending', 'approved', 'processing', 'completed', 'cancelled'])->default('pending');

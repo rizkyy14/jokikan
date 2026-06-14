@@ -9,7 +9,6 @@ use Illuminate\Support\Facades\Auth;
 
 class OrderController extends Controller
 {
-    // 1. Halaman List Histori Order
     public function index()
     {
         $orders = Order::with('category')
@@ -20,14 +19,12 @@ class OrderController extends Controller
         return view('orders.index', compact('orders'));
     }
 
-    // 2. Halaman Form Create Order
     public function create()
     {
         $categories = Category::all();
         return view('orders.create', compact('categories'));
     }
 
-    // 3. Fungsi Simpan Data (PASTIKAN HANYA ADA SATU FUNGSI INI)
     public function store(Request $request)
     {
         $request->validate([

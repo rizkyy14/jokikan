@@ -9,8 +9,8 @@ return new class extends Migration
     public function up(): void
 {
     Schema::table('users', function (Blueprint $table) {
-        $table->string('skills')->nullable()->after('email'); // Menyimpan keahlian (contoh: Laravel, Flutter)
-        $table->string('profile_photo')->nullable()->after('skills'); // Menyimpan path foto joki
+        $table->string('skills')->nullable()->after('email');
+        $table->string('profile_photo')->nullable()->after('skills');
     });
 }
 

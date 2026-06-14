@@ -8,10 +8,8 @@ use Illuminate\Database\Eloquent\Model;
 class Order extends Model
 {
     use HasFactory;
-
-    // Daftarkan semua kolom database agar diizinkan masuk lewat Order::create()
     protected $fillable = [
-        'user_id',        // <-- Pastikan ini sudah tertulis dengan benar
+        'user_id',
         'category_id',
         'title',
         'description',
@@ -21,17 +19,11 @@ class Order extends Model
         'status',
     ];
 
-    /**
-     * Relasi ke model User (Pemilik pesanan)
-     */
     public function user()
     {
         return $this->belongsTo(User::class);
     }
 
-    /**
-     * Relasi ke model Category (Jenis tugas)
-     */
     public function category()
     {
         return $this->belongsTo(Category::class);

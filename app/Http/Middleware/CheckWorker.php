@@ -11,12 +11,10 @@ class CheckWorker
 {
     public function handle(Request $request, Closure $next): Response
     {
-        // Cek apakah sudah login dan apakah role_id == 2 (Worker)
         if (Auth::check() && Auth::user()->role_id == 2) {
             return $next($request);
         }
-
-        // Jika bukan worker, tendang ke halaman depan atau login
+        
         return redirect('/')->with('error', 'Akses khusus Tim Worker!');
     }
 }

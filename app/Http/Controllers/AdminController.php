@@ -32,7 +32,6 @@ class AdminController extends Controller
         return view('admin.dashboard', compact('stats', 'orders', 'categories', 'workers', 'reviews')); // <-- TAMBAHKAN $reviews DI COMPACT
     }
 
-    // 1. KENDALI 5 STATUS ORDERAN OLEH ADMIN
     public function updateStatus(Request $request, $id)
     {
         if (Auth::user()->role_id != 1) { abort(403); }
@@ -47,7 +46,6 @@ class AdminController extends Controller
         return back()->with('success', 'Status pesanan #' . $id . ' berhasil diubah menjadi ' . $request->status);
     }
 
-    // 2. CRUD: SIMPAN KATEGORI BARU
     public function storeCategory(Request $request)
     {
         $request->validate([
@@ -62,26 +60,20 @@ class AdminController extends Controller
         return back()->with('success', 'Kategori baru berhasil ditambahkan!');
     }
 
-    // CRUD: HAPUS KATEGORI
     public function destroyCategory($id)
     {
         Category::findOrFail($id)->delete();
         return back()->with('success', 'Kategori berhasil dihapus dari sistem.');
     }
 
-    // 3. CRUD: TAMBAH WORKER / JOKI BARU
     public function storeWorker(Request $request)
 {
     $request->validate([
         'name' => ['required', 'string', 'max:255'],
         'email' => ['required', 'string', 'email', 'max:255', 'unique:users,email'],
         'skills' => ['required', 'string'],
-        
-        // KITA NAIKKAN BATAS MAKSIMALNYA MENJADI 20MB (20480 KB)
         'profile_photo' => ['nullable', 'image', 'mimes:jpg,jpeg,png', 'max:20480'], 
     ]);
-
-    // ... sisa kode di bawahnya tetap sama ...
     $photoPath = null;
     if ($request->hasFile('profile_photo')) {
         $photoPath = $request->file('profile_photo')->store('workers', 'public');
@@ -99,7 +91,6 @@ class AdminController extends Controller
     return back()->with('success', 'Worker ' . $request->name . ' berhasil didaftarkan!');
 }
 
-    // CRUD: HAPUS WORKER
     public function destroyWorker($id)
     {
         $worker = User::findOrFail($id);
@@ -112,7 +103,6 @@ class AdminController extends Controller
 
     public function printInvoice($id)
 {
-    // Pastikan cuma admin yang bisa akses
     if (Auth::user()->role_id != 1) { abort(403); }
 
     $order = Order::with(['user', 'category'])->findOrFail($id);
@@ -129,13 +119,12 @@ public function submitPayment(Request $request, $id)
 
     $path = $request->file('proof_of_payment')->store('payments', 'public');
 
-    // Buat atau perbarui record payment
     \App\Models\Payment::updateOrCreate(
         ['order_id' => $id],
         [
             'payment_method' => $request->payment_method,
             'proof_of_payment' => $path,
-            'status' => 'pending_verification' // Sesuai ENUM di gambarmu
+            'status' => 'pending_verification'
         ]
     );
 
@@ -153,7 +142,6 @@ public function verifyPayment(Request $request, $id)
     $payment = \App\Models\Payment::findOrFail($id);
     $payment->update(['status' => $request->status]);
 
-    // Opsi Tambahan: Jika pembayaran SAH ('paid'), otomatis ubah status orderan dari 'approved' ke 'processing' (mulai dikerjakan)
     if ($request->status == 'paid') {
         $payment->order->update(['status' => 'processing']);
     }
@@ -161,7 +149,6 @@ public function verifyPayment(Request $request, $id)
     return back()->with('success', 'Status verifikasi pembayaran berhasil diperbarui!');
 }
 
-// 1. KLIEN MENGIRIM ULASAN
 public function storeReview(Request $request, $id)
 {
     $request->validate([
@@ -179,7 +166,6 @@ public function storeReview(Request $request, $id)
     return back()->with('success', 'Terima kasih atas ulasan dan testimoninya!');
 }
 
-// 2. ADMIN MENGHAPUS ULASAN
 public function destroyReview($id)
 {
     if (Auth::user()->role_id != 1) { abort(403); }

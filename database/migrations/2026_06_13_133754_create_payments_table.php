@@ -14,8 +14,8 @@ return new class extends Migration
         Schema::create('payments', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
-            $table->string('payment_method'); // Transfer Bank, E-Wallet
-            $table->string('proof_of_payment'); // Path foto bukti transfer
+            $table->string('payment_method');
+            $table->string('proof_of_payment');
             $table->enum('status', ['unpaid', 'pending_verification', 'paid', 'failed'])->default('pending_verification');
             $table->timestamps();
         });

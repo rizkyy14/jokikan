@@ -16,12 +16,10 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // 1. Seed Tabel Roles
         $adminRole = Role::create(['name' => 'admin']);
         $jokiRole = Role::create(['name' => 'joki']);
         $customerRole = Role::create(['name' => 'customer']);
 
-        // 2. Seed Tabel Users (Membuat Akun Demo untuk Tiap Role)
         User::create([
             'role_id' => $adminRole->id,
             'name' => 'Admin Jokikan',
@@ -46,7 +44,6 @@ class DatabaseSeeder extends Seeder
             'phone_number' => '081234567892',
         ]);
 
-        // 3. Seed Tabel Categories (Kategori Tugas)
         $categories = [
             'Web Development',
             'Mobile Apps',

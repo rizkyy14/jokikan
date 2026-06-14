@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('reviews', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
-            $table->integer('rating'); // 1 sampai 5
+            $table->integer('rating'); 
             $table->text('comment')->nullable();
             $table->timestamps();
         });

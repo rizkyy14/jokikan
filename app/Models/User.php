@@ -20,9 +20,9 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
-        'role_id',        // Pastikan role_id ada
-        'skills',         // <-- TAMBAHKAN BARIS INI
-        'profile_photo',  // <-- TAMBAHKAN BARIS INI
+        'role_id', 
+        'skills',  
+        'profile_photo', 
     ];
 
     /**

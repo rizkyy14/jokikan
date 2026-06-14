@@ -14,9 +14,9 @@ return new class extends Migration
         Schema::create('tasks', function (Blueprint $table) {
             $table->id();
             $table->foreignId('order_id')->constrained('orders')->onDelete('cascade');
-            $table->foreignId('joki_id')->constrained('users')->onDelete('cascade'); // User dengan role Joki
+            $table->foreignId('joki_id')->constrained('users')->onDelete('cascade');
             $table->text('progress_notes')->nullable();
-            $table->string('result_file')->nullable(); // File tugas yang sudah selesai dikerjakan joki
+            $table->string('result_file')->nullable();
             $table->enum('work_status', ['on_progress', 'submitted', 'revision', 'done'])->default('on_progress');
             $table->timestamps();
         });

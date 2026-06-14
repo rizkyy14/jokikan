@@ -9,7 +9,6 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('reviews', function (Blueprint $table) {
-            // Tambahkan kolom user_id setelah order_id
             $table->foreignId('user_id')->nullable()->after('order_id')->constrained('users')->onDelete('cascade');
         });
     }
