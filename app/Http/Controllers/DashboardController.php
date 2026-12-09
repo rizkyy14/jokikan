@@ -19,7 +19,7 @@ class DashboardController extends Controller
 
     $workers = User::where('role_id', 2)
                     ->latest()
-                    ->take(4)
+                    ->take(5)
                     ->get();
 
     return view('landing', compact('testimonials', 'workers'));

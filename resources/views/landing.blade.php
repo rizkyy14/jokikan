@@ -371,55 +371,57 @@
                 </div>
             @else
                 <div
-                    class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8"
+                    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-6"
                 >
                     @foreach ($workers as $worker)
                         <div
-                            class="bg-white rounded-3xl border border-slate-100 p-6 text-center shadow-xl shadow-slate-200/50 hover:-translate-y-2 transition duration-300 group"
+                            class="bg-white rounded-3xl border border-slate-100 p-5 text-center shadow-xl shadow-slate-200/50 hover:-translate-y-2 transition duration-300 group"
                         >
-                            <div class="relative w-24 h-24 mx-auto mb-4">
-                                @if ($worker->avatar)
+                            <div class="relative w-20 h-20 mx-auto mb-4">
+                                @if ($worker->profile_photo)
                                     <img
-                                        src="{{ asset('storage/' . $worker->avatar) }}"
+                                        src="{{ asset('storage/' . $worker->profile_photo) }}"
                                         alt="{{ $worker->name }}"
                                         class="w-full h-full object-cover rounded-2xl shadow-md border-2 border-white group-hover:border-blue-500 transition"
                                     />
                                 @else
                                     <div
-                                        class="w-full h-full rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black text-2xl flex items-center justify-center uppercase shadow-lg shadow-blue-500/20 group-hover:scale-105 transition duration-300"
+                                        class="w-full h-full rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 text-white font-black text-xl flex items-center justify-center uppercase shadow-md"
                                     >
                                         {{ substr($worker->name, 0, 2) }}
                                     </div>
                                 @endif
                                 <span
-                                    class="absolute bottom-0 right-0 w-4 h-4 bg-emerald-500 border-2 border-white rounded-full"
+                                    class="absolute bottom-0 right-0 w-3.5 h-3.5 bg-emerald-500 border-2 border-white rounded-full"
                                     title="Online Ready"
                                 ></span>
                             </div>
 
                             <h4
-                                class="font-bold text-slate-900 text-base leading-snug"
+                                class="font-bold text-slate-900 text-sm leading-snug truncate"
+                                title="{{ $worker->name }}"
                             >
                                 {{ $worker->name }}
                             </h4>
+
                             <span
-                                class="inline-block text-[10px] bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded-md uppercase mt-1"
+                                class="inline-block text-[9px] bg-slate-100 text-slate-500 font-bold px-2 py-0.5 rounded-md uppercase mt-1"
                             >
                                 ID: JKR-{{ $worker->id }}
                             </span>
 
                             <div class="mt-4 pt-4 border-t border-slate-100">
                                 <span
-                                    class="block text-[10px] text-slate-400 font-bold uppercase tracking-wider mb-1.5"
+                                    class="block text-[9px] text-slate-400 font-bold uppercase tracking-wider mb-1.5"
                                     >Spesialisasi Koding:</span
                                 >
 
                                 <div
-                                    class="flex flex-wrap justify-center gap-1.5"
+                                    class="flex flex-wrap justify-center gap-1"
                                 >
                                     @foreach (explode(',', $worker->skills ?? 'Generalist') as $skill)
                                         <span
-                                            class="bg-blue-50 text-blue-600 text-[10px] font-bold px-2.5 py-1 rounded-lg border border-blue-100"
+                                            class="bg-blue-50 text-blue-600 text-[9px] font-bold px-2 py-0.5 rounded-md border border-blue-100"
                                         >
                                             {{ trim($skill) }}
                                         </span>
@@ -456,7 +458,7 @@
                                 <h4 class="font-bold text-slate-900">
                                     Alamat Kantor
                                 </h4>
-                                <p class="text-sm text-slate-500">Jl. Koding No. 123, Medan, Sumatera Utara, Indonesia</p>
+                                <p class="text-sm text-slate-500">HJGJ+WF6 Tj. Rejo, Kota Medan, Sumatera Utara</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
@@ -469,7 +471,7 @@
                                 <h4 class="font-bold text-slate-900">
                                     WhatsApp Support
                                 </h4>
-                                <p class="text-sm text-slate-500">+62 812 3456 7890</p>
+                                <p class="text-sm text-slate-500">+62 812 6258 1027</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
@@ -480,7 +482,7 @@
                             </div>
                             <div>
                                 <h4 class="font-bold text-slate-900">Email</h4>
-                                <p class="text-sm text-slate-500">support@jokikan.com</p>
+                                <p class="text-sm text-slate-500">jokikan14@gmail.com</p>
                             </div>
                         </div>
                     </div>
@@ -490,15 +492,14 @@
                     class="h-[400px] w-full rounded-3xl overflow-hidden shadow-2xl border border-slate-100"
                 >
                     <iframe
-                        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d127242.0638531122!2d98.5925345!3d3.5951939!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x303131d9d44c8d23%3A0x8973523c8d19859!2sMedan%2C%20Kota%20Medan%2C%20Sumatera%20Utara!5e0!3m2!1sid!2sid!4v1690000000000!5m2!1sid!2sid"
+                        src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3982.044270128843!2d98.62855807401661!3d3.5772993503736066!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zM8KwMzQnMzguMyJOIDk4wrAzNyc1Mi4xIkU!5e0!3m2!1sid!2sid!4v1796837981291!5m2!1sid!2sid"
                         width="100%"
                         height="100%"
                         style="border: 0"
                         allowfullscreen=""
                         loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"
-                    >
-                    </iframe>
+                        referrerpolicy="strict-origin-when-cross-origin"
+                    ></iframe>
                 </div>
             </div>
         </div>

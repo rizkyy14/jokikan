@@ -36,3 +36,4 @@ class WorkerController extends Controller
         return back()->with('success', 'Status progres tugas berhasil diperbarui!');
     }
 }
+

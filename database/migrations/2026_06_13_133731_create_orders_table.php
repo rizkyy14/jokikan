@@ -20,7 +20,7 @@ return new class extends Migration
             $table->string('file_attachment')->nullable();
             $table->dateTime('deadline');
             $table->decimal('price', 12, 2)->default(0);
-            $table->enum('status', ['pending', 'approved', 'processing', 'completed', 'cancelled'])->default('pending');
+            $table->enum('status', ['pending', 'approved', 'processing', 'completing', 'rejected'])->default('pending');
             $table->timestamps();
         });
     }

@@ -18,6 +18,9 @@
     />
 
     <style>
+        html {
+            scroll-behavior: smooth;
+        }
         body {
             font-family: "Plus Jakarta Sans", sans-serif;
         }
