@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Jokikan Laravel App"
 
 [dependencies]
-"php/php" = "^8.3"
+"php/php" = "^8.5"
 
 [fs]
 "/app" = "."
